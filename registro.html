@@ -23,7 +23,39 @@
   a{color:#0b5ed7;font-weight:700;text-decoration:none}
 </style>
 </head>
-<body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = supabase.createClient(
+  'https://botpmsyfkgixitzbthqp.supabase.co',
+  'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
+);
+
+document.querySelector('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inputs = e.target.querySelectorAll('input');
+  const nombre = inputs[0].value;
+  const email = e.target.querySelector('input[type="email"]').value;
+  const password = e.target.querySelector('input[type="password"]').value;
+  const { error } = await supabaseClient.auth.signUp({
+    email, password,
+    options: { data: { nombre }, emailRedirectTo: 'https://mundia-app.github.io/Mundia/' }
+  });
+  alert(error ? 'Error: ' + error.message : '¡Cuenta creada! Revisá tu correo para confirmarla 💙');
+});
+
+document.querySelectorAll('button').forEach(b => {
+  if (b.textContent.includes('Google')) {
+    b.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await supabaseClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: 'https://mundia-app.github.io/Mundia/' }
+      });
+    });
+  }
+});
+</script>
+ <body>
   <main class="card">
     <div class="logo">Mund<span>IA</span> 🐾</div>
     <h1>Creá tu cuenta gratis</h1>

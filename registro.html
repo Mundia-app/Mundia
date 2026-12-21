@@ -24,12 +24,12 @@
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+ <script>
+ document.addEventListener('DOMContentLoaded', () => {
 const supabaseClient = supabase.createClient(
   'https://botpmsyfkgixitzbthqp.supabase.co',
   'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
 );
-
 document.querySelector('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const inputs = e.target.querySelectorAll('input');
@@ -53,6 +53,7 @@ document.querySelectorAll('button').forEach(b => {
       });
     });
   }
+});
 });
 </script>
  <body>

@@ -39,9 +39,18 @@
 </head>
 <script>
   document.querySelectorAll('a, button').forEach(function(el){
-    var t = el.textContent.trim().toLowerCase();
-    if (t.includes('iniciar sesión')) el.href = 'login.html';
-    if (t.includes('crear cuenta') || t.includes('empezar')) el.href = 'registro.html';
+    var t = el.textContent.trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var destino = null;
+    if (t.includes('iniciar sesion')) destino = 'login.html';
+    if (t.includes('crear cuenta') || t.includes('empezar')) destino = 'registro.html';
+    if (destino) {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        window.location.href = destino;
+      });
+    }
   });
 </script>
  <body>

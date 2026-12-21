@@ -7,6 +7,7 @@
   <meta name="description" content="Creá tus videos de dibujos animados con IA, en español y sin descuentos sorpresa. 1 crédito = 1 segundo de video.">
   <meta name="theme-color" content="#060b18">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b18'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='900' font-size='30' fill='%2338e1ff'>IA</text></svg>">
+ .hero p{color:#eaf2ff}
   <style>
     :root {
       --bg: #060b18;
@@ -78,7 +79,7 @@
     .burger[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 72px 0 56px; }
+    .hero{text-align:center;padding:64px 6% 48px;background:linear-gradient(180deg,#0b3b8f,#1e88e5)}
     #inicio { scroll-margin-top: 69px; } /* altura del menú fijo: el logo no queda tapado al volver a Inicio */
     .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
     .logo-big {
@@ -92,7 +93,7 @@
       color: var(--neon); font-weight: 800; font-size: 0.85rem;
     }
     .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: var(--glow); }
-    h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 18px; }
+    .h1{font-size:clamp(32px,6vw,54px);line-height:1.1;color:#fff;margin:14px auto;max-width:760px} 
     .lead { font-size: clamp(1.05rem, 2vw, 1.22rem); color: var(--muted); max-width: 34ch; margin-bottom: 32px; }
     .lead strong { color: #fff; }
     .ctas { display: flex; flex-wrap: wrap; gap: 14px; }

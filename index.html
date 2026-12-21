@@ -37,7 +37,14 @@
   footer{text-align:center;padding:28px;color:#6b7f9c;background:#fff;border-top:1px solid #dbe7fa}
 </style>
 </head>
-<body>
+<script>
+  document.querySelectorAll('a, button').forEach(function(el){
+    var t = el.textContent.trim().toLowerCase();
+    if (t.includes('iniciar sesión')) el.href = 'login.html';
+    if (t.includes('crear cuenta') || t.includes('empezar')) el.href = 'registro.html';
+  });
+</script>
+ <body>
 <header>
   <div class="logo">Mund<span>IA</span></div>
   <nav>

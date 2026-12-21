@@ -1,0 +1,8 @@
+# The site is a single static index.html at the repository root, with no
+# package manager or framework, so there is nothing to compile. Netlify
+# publishes the repository root as-is.
+#
+# When app code is added (e.g. a Vite/React project), set `command` to its
+# build script and `publish` to the folder it outputs (e.g. "dist").
+[build]
+  publish = "."

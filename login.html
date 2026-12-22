@@ -41,5 +41,27 @@
     </form>
     <p class="pie">¿Todavía no tenés cuenta? <a href="registro.html">Creala gratis</a></p>
   </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = supabase.createClient(
+  'https://botpmsyfkgixitzbthqp.supabase.co',
+  'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
+);
+
+document.querySelector('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('mail').value;
+  const password = document.getElementById('clave').value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    alert('Error: ' + error.message);
+  } else {
+    alert('¡Bienvenida a MundIA! 💙');
+    window.location.href = 'index.html';
+  }
+});
+</script>
 </body>
 </html>

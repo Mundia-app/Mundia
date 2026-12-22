@@ -80,5 +80,31 @@
   </section>
 </main>
 <footer>MundIA · Hecho en español, para creadores de todo el mundo.</footer>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = supabase.createClient(
+  'https://botpmsyfkgixitzbthqp.supabase.co',
+  'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
+);
+
+(async () => {
+  const { data } = await supabaseClient.auth.getSession();
+  const nav = document.querySelector('nav');
+  const crear = [...document.querySelectorAll('a')].find(a => a.textContent.includes('primer video'));
+
+  if (data.session) {
+    nav.innerHTML = '<span style="font-weight:700;color:#0b3b8f">Hola 💙 ' + data.session.user.email + '</span> <a href="#" id="salir">Salir</a>';
+    if (crear) crear.href = 'crear.html';
+    document.getElementById('salir').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await supabaseClient.auth.signOut();
+      location.reload();
+    });
+  } else {
+    nav.innerHTML = '<a href="login.html">Iniciar sesión</a> <a class="btn" href="registro.html">Crear cuenta gratis</a>';
+    if (crear) crear.href = 'registro.html';
+  }
+})();
+</script>
+ </body>
 </html>

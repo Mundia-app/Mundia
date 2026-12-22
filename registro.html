@@ -32,6 +32,7 @@ const supabaseClient = supabase.createClient(
 );
 document.querySelector('form').addEventListener('submit', async (e) => {
   e.preventDefault();
+ alert('Llegó al botón');
   const inputs = e.target.querySelectorAll('input');
   const nombre = inputs[0].value;
   const email = e.target.querySelector('input[type="email"]').value;

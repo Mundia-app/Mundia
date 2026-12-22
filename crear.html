@@ -54,10 +54,24 @@ const supabaseClient = supabase.createClient(
     document.getElementById('hola').textContent = 'Hola 💙 ' + data.session.user.email + ', contanos tu idea.';
   }
 })();
-
-document.querySelector('form').addEventListener('submit', (e) => {
+document.querySelector('form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  alert('¡Idea recibida! 🎬\n\n' + document.getElementById('idea').value);
+  const { data } = await supabaseClient.auth.getSession();
+
+  const { error } = await supabaseClient
+    .from('proyectos')
+    .insert({
+      user_id: data.session.user.id,
+      idea: document.getElementById('idea').value,
+      estilo: document.getElementById('estilo').value,
+      duracion: parseInt(document.getElementById('duracion').value)
+    });
+
+  if (error) {
+    alert('Error: ' + error.message);
+  } else {
+    alert('✅ ¡Proyecto guardado en tu cuenta!');
+  }
 });
 </script>
 </body>

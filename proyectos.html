@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis proyectos · MundIA</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f8ff;color:#10233f;padding:20px}
+.wrap{max-width:640px;margin:auto}
+h1{color:#0b2f6e}
+.card{background:#fff;border:1px solid #dbe7fa;border-radius:16px;padding:18px;margin:14px 0}
+.meta{color:#526b8c;font-size:14px;margin-top:8px}
+a{color:#0b5ed7;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>🎬 Mis proyectos</h1>
+<p><a href="crear.html">+ Crear uno nuevo</a></p>
+<div id="lista">Cargando...</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = supabase.createClient(
+  'https://botpmsyfkgixitzbthqp.supabase.co',
+  'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
+);
+(async () => {
+  const { data: sesion } = await supabaseClient.auth.getSession();
+  if (!sesion.session) { location.href = 'login.html'; return; }
+
+  const { data, error } = await supabaseClient
+    .from('proyectos')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  const lista = document.getElementById('lista');
+  if (error) { lista.textContent = 'Error: ' + error.message; return; }
+  if (!data.length) { lista.textContent = 'Todavía no tenés proyectos.'; return; }
+
+  lista.innerHTML = data.map(p => `
+    <div class="card">
+      <strong>${p.idea}</strong>
+      <div class="meta">${p.estilo} · ${p.duracion} segundos</div>
+    </div>`).join('');
+})();
+</script>
+</body>
+</html>

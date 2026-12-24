@@ -26,7 +26,8 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 <button id="quitar" onclick="quitarFoto()" style="display:none;background:#fff">
 ↩️ Quitar foto y elegir otra
 </button>
-
+<label>O describí los personajes</label>
+<textarea id="descripcion" rows="3" placeholder="Ej: Fisik es un águila celeste y Liber una tortuga exploradora"></textarea>
 <label>2. Personaje 1</label>
 <input id="p1" value="Fisik">
 
@@ -44,6 +45,10 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 </select>
 }
 <button onclick="armar()">Armar el diálogo ✨</button>
+  <button onclick="generar()" style="background:#7CFC9A">
+🎬 Generar video
+</button>
+<p id="aviso" style="text-align:center"></p>
 <div id="dialogo"></div>
 </div>
 
@@ -60,10 +65,15 @@ function quitarFoto(){
   quitar.style.display = 'none';
   dialogo.innerHTML = '';
 }
-
+function generar(){
+  if(!dialogo.innerHTML)
+    return alert('Primero armá el diálogo');
+  aviso.textContent = '⏳ Preparando tu video...';
+}
 function armar(){
 function armar(){
-  if(!archivo.files[0]) return alert('Primero subí una foto');
+ if(!archivo.files[0] && !descripcion.value.trim())
+  return alert('Subí una foto o describí los personajes');
   if(!idea.value.trim()) return alert('Escribí de qué hablan');
 
   const frases = [

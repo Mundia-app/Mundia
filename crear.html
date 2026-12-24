@@ -85,6 +85,7 @@ function quitarFoto(){
   dialogo.innerHTML = '';
 function generar(){
   if(!window.frases) return alert('Primero tocá Armar el diálogo');
+ window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);
   speechSynthesis.cancel();
   aviso.textContent = '🎬 Reproduciendo tu video…';
   const tonos = {'Divertida':1.6,'Grave':0.6,'Dulce':1.3,'Robótica':0.9};
@@ -119,7 +120,7 @@ function armar(){
   ];
 
   window.frases = frases;
- dialogo.innerHTML = '<h2>Tu diálogo</h2>' +
+dialogo.innerHTML = frases.map((f,i)=>`<div class="frase"><b>${i%2?p2.value:p1.value}:</b><textarea class="textoFrase" rows="2">${f}</textarea></div>`).join('');
     frases.slice(0, duracion.value).map((f,i) =>
       `<div class="frase"><b>${i%2 ? p2.value : p1.value}:</b> ${f}</div>`
     ).join('');

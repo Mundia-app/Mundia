@@ -97,7 +97,7 @@ video.src = url;
 video.style.display = 'block';
 
 const btn = document.getElementById('btnDescargar');
- <p id="mensaje" style="text-align:center;margin-top:16px"></p>
+<p id="mensaje" style="text-align:center;margin-top:16px"></p>
 btn.style.display = 'block';
 btn.onclick = async () => {
   const blob = await (await fetch(url)).blob();

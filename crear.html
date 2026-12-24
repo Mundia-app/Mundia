@@ -82,7 +82,8 @@ function quitarFoto(){
   foto.src = '';
   foto.style.display = 'none';
   quitar.style.display = 'none';
-  dialogo.innerHTML = '';
+   dialogo.innerHTML = '';
+}
 function generar(){
   if(!window.frases) return alert('Primero tocá Armar el diálogo');
  window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);

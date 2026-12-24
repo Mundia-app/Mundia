@@ -49,6 +49,7 @@
     </form>
    <video id="videoResultado" controls style="display:none;width:100%"></video>
 <button id="btnDescargar" class="btn" style="display:none">⬇ Descargar video</button>
+   <p id="mensaje" style="text-align:center;margin-top:16px"></p>
   </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -95,9 +96,7 @@ const url = data.video;
 const video = document.getElementById('videoResultado');
 video.src = url;
 video.style.display = 'block';
-
 const btn = document.getElementById('btnDescargar');
-<p id="mensaje" style="text-align:center;margin-top:16px"></p>
 btn.style.display = 'block';
 btn.onclick = async () => {
   const blob = await (await fetch(url)).blob();

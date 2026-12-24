@@ -97,7 +97,8 @@ function generar(){
     const u = new SpeechSynthesisUtterance(f);
     const voces = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
     if(voces.length) u.voice = voces[i%2 ? voces.length-1 : 0];
-    u.pitch = i%2 ? 0.6 : 1.7;
+     u.pitch = i%2 ? 0.4 : 2;
+    u.rate = i%2 ? 0.85 : 1.1;
     u.onstart = ()=> pantalla.textContent = (i%2?p2.value:p1.value) + ': ' + f;
     u.rate = 0.95;
     if(i === Math.min(duracion.value, window.frases.length)-1)

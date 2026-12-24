@@ -42,12 +42,6 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 <option value="8">Mediano</option>
 <option value="12" selected>Largo</option>
 </select>
-function quitarFoto(){
-  archivo.value = '';
-  foto.src = '';
-  foto.style.display = 'none';
-  quitar.style.display = 'none';
-  dialogo.innerHTML = '';
 }
 <button onclick="armar()">Armar el diálogo ✨</button>
 <div id="dialogo"></div>
@@ -59,7 +53,15 @@ archivo.onchange = () => {
   foto.style.display = 'block';
   quitar.style.display = 'block';
 };
+function quitarFoto(){
+  archivo.value = '';
+  foto.src = '';
+  foto.style.display = 'none';
+  quitar.style.display = 'none';
+  dialogo.innerHTML = '';
+}
 
+function armar(){
 function armar(){
   if(!archivo.files[0]) return alert('Primero subí una foto');
   if(!idea.value.trim()) return alert('Escribí de qué hablan');

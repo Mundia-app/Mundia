@@ -14,6 +14,9 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 #foto{width:100%;margin-top:14px;border-radius:14px;display:none}
 .frase{background:#fff;color:#10233f;padding:14px;border-radius:14px;margin-top:12px}
 .frase b{color:#0077b6}
+#pantalla{background:#000;border-radius:14px;padding:16px;margin-top:16px;text-align:center;min-height:80px}
+#pantallaFoto{width:100%;border-radius:10px;display:none}
+#subtitulo{font-size:22px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -23,14 +26,14 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 <label>1. Subí la foto</label>
 <input type="file" id="archivo" accept="image/*">
 <img id="foto">
-<button id="quitar" onclick="quitarFoto()" style="display:none;background:#fff">
-↩️ Quitar foto y elegir otra
-</button>
+<button id="quitar" onclick="quitarFoto()" style="display:none;background:#fff">↩️ Quitar foto y elegir otra</button>
+
 <label>O describí los personajes</label>
 <textarea id="descripcion" rows="3" placeholder="Ej: Fisik es un águila celeste y Liber una tortuga exploradora"></textarea>
+
 <label>2. Personaje 1</label>
 <input id="p1" value="Fisik">
- <label>3. Personaje 2</label>
+<label>3. Personaje 2</label>
 <input id="p2" value="Liber">
 
 <label>4. ¿De qué hablan?</label>
@@ -41,9 +44,12 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 <option value="4">Corto</option>
 <option value="8">Mediano</option>
 </select>
+
 <button onclick="armar()">Armar el diálogo ✨</button>
-    <label>6. Voz de Fisik</label>
- <select id="voz1">
+<div id="dialogo"></div>
+
+<label>6. Voz de Fisik</label>
+<select id="voz1">
 <option>Divertida</option>
 <option>Valiente</option>
 <option>Dulce</option>
@@ -57,6 +63,7 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 <option>Dulce</option>
 <option>Graciosa</option>
 </select>
+
 <label>8. Música</label>
 <select id="musica">
 <option>Aventura 🌿</option>
@@ -64,13 +71,13 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 <option>Tranquila 🌙</option>
 <option>Sin música</option>
 </select>
- <button onclick="generar()" style="background:#7CFC9A">
-🎬 Generar video
-</button>
+
+<button onclick="generar()" style="background:#7CFC9A">🎬 Generar video</button>
 <p id="aviso" style="text-align:center"></p>
-<div id="dialogo"></div>
- <div id="pantalla" style="background:#000;border-radius:14px;padding:24px;margin-top:16px;text-align:center;font-size:22px;min-height:80px"></div>
-<p id="aviso" style="text-align:center"></p>
+<div id="pantalla">
+<img id="pantallaFoto">
+<div id="subtitulo"></div>
+</div>
 </div>
 
 <script>
@@ -84,53 +91,46 @@ function quitarFoto(){
   foto.src = '';
   foto.style.display = 'none';
   quitar.style.display = 'none';
- dialogo.innerHTML = '';
-}
-function generar(){
-  if(!window.frases) return alert('Primero tocá Armar el diálogo');
- window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);
-  speechSynthesis.cancel();
-  aviso.textContent = '🎬 Reproduciendo tu video…';
- pantalla.scrollIntoView({behavior:'smooth'});
-  const tonos = {'Divertida':1.6,'Grave':0.6,'Dulce':1.3,'Robótica':0.9};
-  window.frases.slice(0, duracion.value).forEach((f,i)=>{
-    const u = new SpeechSynthesisUtterance(f);
-    const voces = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
-    if(voces.length) u.voice = voces[i%2 ? voces.length-1 : 0];
-     u.pitch = i%2 ? 0.4 : 2;
-    u.rate = i%2 ? 0.85 : 1.1;
-    u.onstart = ()=> pantalla.textContent = (i%2?p2.value:p1.value) + ': ' + f;
-    u.rate = 0.95;
-    if(i === Math.min(duracion.value, window.frases.length)-1)
-      u.onend = ()=> aviso.textContent = '✅ ¡Listo! Tocá Generar para verlo otra vez';
-    speechSynthesis.speak(u);
-  });
+  dialogo.innerHTML = '';
 }
 function armar(){
- if(!archivo.files[0] && !descripcion.value.trim())
-  return alert('Subí una foto o describí los personajes');
+  if(!archivo.files[0] && !descripcion.value.trim())
+    return alert('Subí una foto o describí los personajes');
   if(!idea.value.trim()) return alert('Escribí de qué hablan');
-
   const frases = [
-    `¡Mirá esto! Creo que encontré algo sobre ${idea.value}.`,
+    '¡Mirá esto! Creo que encontré algo sobre ' + idea.value + '.',
     '¿En serio? Contame, quiero saber todo.',
     'Esperá, mirá bien la foto. Ahí está la pista.',
     '¡Ya la vi! Entonces tenemos que ir para allá.',
     'Pero antes armemos un plan, no vayamos sin pensar.',
     'Tenés razón. Vos llevás el mapa y yo miro el camino.',
     '¡Dale! Y si nos perdemos, volvemos y probamos otra vez.',
-    'Me encanta. Las mejores aventuras empiezan así.',
-    '¿Escuchaste eso? Creo que estamos cerca.',
-    '¡Sí! Sigamos, falta poquito.',
-    '¡Lo logramos! Sabía que podíamos.',
-    'Y esto recién empieza. ¿Seguimos la aventura?'
+    'Me encanta. Las mejores aventuras empiezan así.'
   ];
-
-  window.frases = frases;
-dialogo.innerHTML = frases.map((f,i)=>`<div class="frase"><b>${i%2?p2.value:p1.value}:</b><textarea class="textoFrase" rows="2">${f}</textarea></div>`).join('');
-frases.slice(0, duracion.value).map((f,i) =>
-  `<div class="frase"><b>${i%2 ? p2.value : p1.value}:</b> ${f}</div>`
-).join('');
+  window.frases = frases.slice(0, duracion.value);
+  dialogo.innerHTML = window.frases.map((f,i) =>
+    '<div class="frase"><b>' + (i%2 ? p2.value : p1.value) + ':</b>' +
+    '<textarea class="textoFrase" rows="2">' + f + '</textarea></div>'
+  ).join('');
+}
+function generar(){
+  if(!window.frases) return alert('Primero tocá Armar el diálogo');
+  window.frases = [...document.querySelectorAll('.textoFrase')].map(t => t.value);
+  speechSynthesis.cancel();
+  aviso.textContent = '🎬 Reproduciendo tu video…';
+  if(foto.src){ pantallaFoto.src = foto.src; pantallaFoto.style.display = 'block'; }
+  pantalla.scrollIntoView({behavior:'smooth'});
+  const voces = speechSynthesis.getVoices().filter(v => v.lang.startsWith('es'));
+  window.frases.forEach((f,i) => {
+    const u = new SpeechSynthesisUtterance(f);
+    if(voces.length) u.voice = voces[i%2 ? voces.length-1 : 0];
+    u.pitch = i%2 ? 0.4 : 2;
+    u.rate = i%2 ? 0.85 : 1.1;
+    u.onstart = () => subtitulo.textContent = (i%2 ? p2.value : p1.value) + ': ' + f;
+    if(i === window.frases.length-1)
+      u.onend = () => aviso.textContent = '✅ ¡Listo! Tocá Generar para verlo otra vez';
+    speechSynthesis.speak(u);
+  });
 }
 </script>
 </body>

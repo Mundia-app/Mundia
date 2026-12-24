@@ -84,7 +84,7 @@ function quitarFoto(){
   foto.src = '';
   foto.style.display = 'none';
   quitar.style.display = 'none';
- dialogo.innerHTML = frases.slice(0, duracion.value).map(
+ dialogo.innerHTML = '';
 }
 function generar(){
   if(!window.frases) return alert('Primero tocá Armar el diálogo');

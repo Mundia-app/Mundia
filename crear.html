@@ -23,6 +23,15 @@
     <form>
       <label>¿Qué pasa en tu video?</label>
       <textarea id="idea" rows="4" placeholder="Ej: Una gatita con moño rosa camina por la plaza y saluda a un perrito..." required></textarea>
+     <label for="frase">¿Qué dice tu personaje? (opcional)</label>
+<textarea id="frase" placeholder="Ej: ¡Hola! Soy Fisik y hoy vamos a volar"></textarea>
+
+<label for="voz">Voz</label>
+<select id="voz">
+  <option value="ef_dora">Femenina</option>
+  <option value="em_alex">Masculina</option>
+  <option value="em_santa">Papá Noel</option>
+</select>
       <label>Estilo</label>
       <select id="estilo">
         <option>Dibujos animados</option>
@@ -38,9 +47,9 @@
       </select>
        <button class="btn" type="submit">✨ Generar mi video</button>
     </form>
-    <button id="btnDescargar" class="btn" style="display:none">⬇ Descargar video</button>
+   <video id="videoResultado" controls style="display:none;width:100%"></video>
+<button id="btnDescargar" class="btn" style="display:none">⬇ Descargar video</button>
   </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const supabaseClient = supabase.createClient(
@@ -71,7 +80,33 @@ document.querySelector('form').addEventListener('submit', async (e) => {
   if (error) {
     alert('Error: ' + error.message);
   } else {
-    alert('✅ ¡Proyecto guardado en tu cuenta!');
+mensaje.textContent = 'Generando tu video... puede tardar unos minutos.';
+const { data, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
+body: {
+  idea: document.getElementById('idea').value,
+  estilo: document.getElementById('estilo').value,
+  frase: document.getElementById('frase').value,
+  voz: document.getElementById('voz').value
+}
+});
+if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }
+
+const url = data.video;
+const video = document.getElementById('videoResultado');
+video.src = url;
+video.style.display = 'block';
+
+const btn = document.getElementById('btnDescargar');
+ <p id="mensaje" style="text-align:center;margin-top:16px"></p>
+btn.style.display = 'block';
+btn.onclick = async () => {
+  const blob = await (await fetch(url)).blob();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mundia-video.mp4';
+  a.click();
+};
+mensaje.textContent = '¡Video listo!';
   }
 });
 </script>

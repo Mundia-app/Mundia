@@ -28,6 +28,16 @@
 
 <label for="voz">Voz</label>
 <select id="voz">
+ const palabras = frase.trim().split(/\s+/).length;
+const seg = Math.min(15, Math.max(5, Math.ceil(palabras / 2.2)));
+const vueltas = Math.ceil(seg / 5);
+const hablando = await falRun('fal-ai/ffmpeg-api/compose', {
+  tracks: [
+    { id: 'Video1', type: 'video', keyframes: Array.from({ length: vueltas }, (_, i) => ({ url: result.video.url, timestamp: i * 5000, duration: 5000 })) },
+    { id: 'Audio1', type: 'audio', keyframes: [{ url: v.audio?.url || v.audio_file?.url, timestamp: 0, duration: seg * 1000 }] }
+  ]
+}, 35);
+if (hablando.video?.url || hablando.video_url) videoFinal = hablando.video?.url || hablando.video_url;
   <option value="ef_dora">Femenina</option>
   <option value="em_alex">Masculina</option>
   <option value="em_santa">Papá Noel</option>
@@ -87,7 +97,8 @@ body: {
   idea: document.getElementById('idea').value,
   estilo: document.getElementById('estilo').value,
   frase: document.getElementById('frase').value,
-  voz: document.getElementById('voz').value
+ voz: document.getElementById('voz').value,
+musica: document.getElementById('musica').value
 }
 });
 if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }

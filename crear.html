@@ -121,9 +121,9 @@ function armar(){
 
   window.frases = frases;
 dialogo.innerHTML = frases.map((f,i)=>`<div class="frase"><b>${i%2?p2.value:p1.value}:</b><textarea class="textoFrase" rows="2">${f}</textarea></div>`).join('');
-    frases.slice(0, duracion.value).map((f,i) =>
-      `<div class="frase"><b>${i%2 ? p2.value : p1.value}:</b> ${f}</div>`
-    ).join('');
+frases.slice(0, duracion.value).map((f,i) =>
+  `<div class="frase"><b>${i%2 ? p2.value : p1.value}:</b> ${f}</div>`
+).join('');
 }
 </script>
 </body>

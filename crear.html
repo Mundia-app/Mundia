@@ -3,119 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crear video · MundIA</title>
+<title>MundIA · Crear video</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,sans-serif;background:#f4f8ff;color:#10233f;padding:20px}
-  .card{background:#fff;max-width:640px;margin:30px auto;padding:30px;border-radius:22px;border:1px solid #dbe7fa}
-  h1{color:#0b2f6e;margin-bottom:8px}
-  p{color:#526b8c;margin-bottom:20px}
-  label{display:block;font-weight:700;color:#0b2f6e;margin:16px 0 6px}
-  textarea,select{width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px}
-  .btn{width:100%;margin-top:24px;padding:15px;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+body{font-family:system-ui,sans-serif;background:#050A14;color:#fff;margin:0;padding:20px}
+h1{color:#00CFFF;text-align:center}
+.caja{max-width:640px;margin:auto;background:#0b1626;padding:22px;border-radius:18px}
+label{display:block;margin:18px 0 8px;font-weight:700}
+input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #245;box-sizing:border-box;font-size:16px}
+button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#00CFFF;font-size:18px;font-weight:800;cursor:pointer}
+#foto{width:100%;margin-top:14px;border-radius:14px;display:none}
+.frase{background:#fff;color:#10233f;padding:14px;border-radius:14px;margin-top:12px}
+.frase b{color:#0077b6}
 </style>
 </head>
 <body>
- <p style="text-align:center;margin-top:18px"><a href="proyectos.html">🎬 Ver mis proyectos</a></p>
-  <main class="card">
-    <h1>🎬 Tu primer video</h1>
-    <p id="hola">Contanos tu idea como se la contarías a un amigo.</p>
-    <form>
-      <label>¿Qué pasa en tu video?</label>
-      <textarea id="idea" rows="4" placeholder="Ej: Una gatita con moño rosa camina por la plaza y saluda a un perrito..." required></textarea>
-     <label for="frase">¿Qué dice tu personaje? (opcional)</label>
-<textarea id="frase" placeholder="Ej: ¡Hola! Soy Fisik y hoy vamos a volar"></textarea>
+<div class="caja">
+<h1>Crear mi video</h1>
 
-<label for="voz">Voz</label>
-<select id="voz">
-  <option value="ef_dora">Femenina</option>
-  <option value="em_alex">Masculina</option>
-  <option value="em_santa">Papá Noel</option>
+<label>1. Subí la foto</label>
+<input type="file" id="archivo" accept="image/*">
+<img id="foto">
+
+<label>2. Personaje 1</label>
+<input id="p1" value="Fisik">
+
+<label>3. Personaje 2</label>
+<input id="p2" value="Liber">
+
+<label>4. ¿De qué hablan?</label>
+<textarea id="idea" rows="3" placeholder="Ej: descubren un mapa del tesoro"></textarea>
+
+<label>5. Duración</label>
+<select id="duracion">
+<option value="4">Corto</option>
+<option value="8">Mediano</option>
+<option value="12" selected>Largo</option>
 </select>
-     <label for="musica">Música de fondo</label>
-<select id="musica">
-  <option value="sin">Sin música</option>
-  <option value="alegre">Alegre</option>
-  <option value="tranquila">Tranquila</option>
-  <option value="epica">Épica</option>
-</select> 
-     <label>Estilo</label>
-      <select id="estilo">
-        <option>Dibujos animados</option>
-        <option>Anime</option>
-        <option>3D tierno</option>
-        <option>Cuento ilustrado</option>
-      </select>
-      <label>Duración</label>
-      <select id="duracion">
-        <option value="5">5 segundos · 5 créditos</option>
-        <option value="10">10 segundos · 10 créditos</option>
-        <option value="15">15 segundos · 15 créditos</option>
-      </select>
-       <button class="btn" type="submit">✨ Generar mi video</button>
-    </form>
-   <video id="videoResultado" controls style="display:none;width:100%"></video>
-<button id="btnDescargar" class="btn" style="display:none">⬇ Descargar video</button>
-   <p id="mensaje" style="text-align:center;margin-top:16px"></p>
-  </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<button onclick="armar()">Armar el diálogo ✨</button>
+<div id="dialogo"></div>
+</div>
+
 <script>
-const supabaseClient = supabase.createClient(
-  'https://botpmsyfkgixitzbthqp.supabase.co',
-  'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
-);
-
-(async () => {
-  const { data } = await supabaseClient.auth.getSession();
-  if (!data.session) {
-    window.location.href = 'login.html';
-  } else {
-    document.getElementById('hola').textContent = 'Hola 💙 ' + data.session.user.email + ', contanos tu idea.';
-  }
-})();
-document.querySelector('form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const { data } = await supabaseClient.auth.getSession();
-
-  const { error } = await supabaseClient
-    .from('proyectos')
-    .insert({
-      user_id: data.session.user.id,
-      idea: document.getElementById('idea').value,
-      estilo: document.getElementById('estilo').value,
-      duracion: parseInt(document.getElementById('duracion').value)
-    });
-  if (error) {
-    alert('Error: ' + error.message);
-  } else {
-mensaje.textContent = 'Generando tu video... puede tardar unos minutos.';
-const { data, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
-body: {
-  idea: document.getElementById('idea').value,
-  estilo: document.getElementById('estilo').value,
-  frase: document.getElementById('frase').value,
- voz: document.getElementById('voz').value,
-musica: document.getElementById('musica').value
-}
-});
-if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }
-
-const url = data.video;
-const video = document.getElementById('videoResultado');
-video.src = url;
-video.style.display = 'block';
-const btn = document.getElementById('btnDescargar');
-btn.style.display = 'block';
-btn.onclick = async () => {
-  const blob = await (await fetch(url)).blob();
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'mundia-video.mp4';
-  a.click();
+archivo.onchange = () => {
+  foto.src = URL.createObjectURL(archivo.files[0]);
+  foto.style.display = 'block';
 };
-mensaje.textContent = '¡Video listo!';
-  }
-});
+
+function armar(){
+  if(!archivo.files[0]) return alert('Primero subí una foto');
+  if(!idea.value.trim()) return alert('Escribí de qué hablan');
+
+  const frases = [
+    `¡Mirá esto! Creo que encontré algo sobre ${idea.value}.`,
+    '¿En serio? Contame, quiero saber todo.',
+    'Esperá, mirá bien la foto. Ahí está la pista.',
+    '¡Ya la vi! Entonces tenemos que ir para allá.',
+    'Pero antes armemos un plan, no vayamos sin pensar.',
+    'Tenés razón. Vos llevás el mapa y yo miro el camino.',
+    '¡Dale! Y si nos perdemos, volvemos y probamos otra vez.',
+    'Me encanta. Las mejores aventuras empiezan así.',
+    '¿Escuchaste eso? Creo que estamos cerca.',
+    '¡Sí! Sigamos, falta poquito.',
+    '¡Lo logramos! Sabía que podíamos.',
+    'Y esto recién empieza. ¿Seguimos la aventura?'
+  ];
+
+  dialogo.innerHTML = '<h2>Tu diálogo</h2>' +
+    frases.slice(0, duracion.value).map((f,i) =>
+      `<div class="frase"><b>${i%2 ? p2.value : p1.value}:</b> ${f}</div>`
+    ).join('');
+}
 </script>
 </body>
 </html>

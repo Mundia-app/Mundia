@@ -83,11 +83,20 @@ function quitarFoto(){
   foto.style.display = 'none';
   quitar.style.display = 'none';
   dialogo.innerHTML = '';
-}
 function generar(){
-  if(!dialogo.innerHTML)
-    return alert('Primero armá el diálogo');
-  aviso.textContent = '⏳ Preparando tu video...';
+  if(!window.frases) return alert('Primero tocá Armar el diálogo');
+  speechSynthesis.cancel();
+  aviso.textContent = '🎬 Reproduciendo tu video…';
+  const tonos = {'Divertida':1.6,'Grave':0.6,'Dulce':1.3,'Robótica':0.9};
+  window.frases.slice(0, duracion.value).forEach((f,i)=>{
+    const u = new SpeechSynthesisUtterance(f);
+    u.lang = 'es-AR';
+    u.pitch = tonos[i%2 ? voz2.value : voz1.value] || 1;
+    u.rate = 0.95;
+    if(i === Math.min(duracion.value, window.frases.length)-1)
+      u.onend = ()=> aviso.textContent = '✅ ¡Listo! Tocá Generar para verlo otra vez';
+    speechSynthesis.speak(u);
+  });
 }
 function armar(){
  if(!archivo.files[0] && !descripcion.value.trim())
@@ -109,7 +118,8 @@ function armar(){
     'Y esto recién empieza. ¿Seguimos la aventura?'
   ];
 
-  dialogo.innerHTML = '<h2>Tu diálogo</h2>' +
+  window.frases = frases;
+ dialogo.innerHTML = '<h2>Tu diálogo</h2>' +
     frases.slice(0, duracion.value).map((f,i) =>
       `<div class="frase"><b>${i%2 ? p2.value : p1.value}:</b> ${f}</div>`
     ).join('');

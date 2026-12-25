@@ -146,6 +146,7 @@ function generar(){
   window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);
   speechSynthesis.cancel();
   aviso.textContent='🎬 Reproduciendo tu video…';
+    if(pantallaFoto.src) pantallaFoto.style.display='block';
   pantalla.scrollIntoView({behavior:'smooth'});
   const voces = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
   window.frases.forEach((f,i)=>{

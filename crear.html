@@ -23,6 +23,9 @@
     <form>
       <label>¿Qué pasa en tu video?</label>
       <textarea id="idea" rows="4" placeholder="Ej: Una gatita con moño rosa camina por la plaza y saluda a un perrito..." required></textarea>
+           <label>Foto de tus personajes (opcional)</label>
+      <input type="file" id="foto" accept="image/*" style="width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">
+      <img id="vistaFoto" style="display:none;width:100%;margin-top:12px;border-radius:14px">
 
       <label for="frase">¿Qué dice tu personaje? (opcional)</label>
       <textarea id="frase" placeholder="Ej: ¡Hola! Soy Fisik y hoy vamos a volar"></textarea>
@@ -89,7 +92,24 @@ const supabaseClient = supabase.createClient(
     document.getElementById('hola').textContent = 'Hola 💙 ' + data.session.user.email + ', contanos tu idea.';
   }
 })();
-
+let imagenData = '';
+document.getElementById('foto').addEventListener('change', (e) => {
+  const archivo = e.target.files[0];
+  if (!archivo) { imagenData = ''; return; }
+  const img = new Image();
+  img.onload = () => {
+    const escala = Math.min(1, 1024 / Math.max(img.width, img.height));
+    const lienzo = document.createElement('canvas');
+    lienzo.width = Math.round(img.width * escala);
+    lienzo.height = Math.round(img.height * escala);
+    lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
+    imagenData = lienzo.toDataURL('image/jpeg', 0.85);
+    const vista = document.getElementById('vistaFoto');
+    vista.src = imagenData;
+    vista.style.display = 'block';
+  };
+  img.src = URL.createObjectURL(archivo);
+});
 document.querySelector('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { data } = await supabaseClient.auth.getSession();
@@ -117,6 +137,8 @@ document.querySelector('form').addEventListener('submit', async (e) => {
     musica: document.getElementById('musica').value,
     idioma: document.getElementById('idioma').value,
     duracion: parseInt(document.getElementById('duracion').value)
+            idioma: document.getElementById('idioma').value,
+      imagen: imagenData,
     }
   });
   if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }

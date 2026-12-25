@@ -20,6 +20,8 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 #pantalla{background:#000;border-radius:14px;padding:16px;margin-top:16px;text-align:center;min-height:80px}
 #pantallaFoto{width:100%;border-radius:10px;display:none}
 #subtitulo{font-size:22px;margin-top:12px}
+  #pantallaFoto.animando{animation:mover 4s ease-in-out infinite alternate}
+@keyframes mover{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-8px)}}
 </style>
 </head>
 <body>
@@ -148,6 +150,7 @@ function generar(){
   aviso.textContent='🎬 Reproduciendo tu video…';
       if(archivo.files[0] && !pantallaFoto.src) convertir();
   pantallaFoto.style.display='block';
+    pantallaFoto.classList.add('animando');
   pantalla.scrollIntoView({behavior:'smooth'});
   const voces = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
   window.frases.forEach((f,i)=>{

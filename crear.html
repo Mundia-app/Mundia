@@ -11,7 +11,7 @@
   h1{color:#0b2f6e;margin-bottom:8px}
   p{color:#526b8c;margin-bottom:20px}
   label{display:block;font-weight:700;color:#0b2f6e;margin:16px 0 6px}
-  textarea,select{width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px}
+  textarea,select,input[type=file]{width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px;background:#fff}
   .btn{width:100%;margin-top:24px;padding:15px;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
 </style>
 </head>
@@ -20,32 +20,31 @@
   <main class="card">
     <h1>🎬 Tu primer video</h1>
     <p id="hola">Contanos tu idea como se la contarías a un amigo.</p>
-    <form>
+    <form id="formulario">
       <label>¿Qué pasa en tu video?</label>
       <textarea id="idea" rows="4" placeholder="Ej: Una gatita con moño rosa camina por la plaza y saluda a un perrito..." required></textarea>
-           <label>Foto de tus personajes (opcional)</label>
-      <input type="file" id="foto" accept="image/*" style="width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">
+
+      <label>Foto de tus personajes (opcional)</label>
+      <input type="file" id="foto" accept="image/*">
       <img id="vistaFoto" style="display:none;width:100%;margin-top:12px;border-radius:14px">
 
       <label for="frase">¿Qué dice tu personaje? (opcional)</label>
       <textarea id="frase" placeholder="Ej: ¡Hola! Soy Fisik y hoy vamos a volar"></textarea>
 
-          <label>Idioma de la voz</label>
-      <select id="idioma">
-        <option value="spanish">🇪🇸 Español</option>
-        <option value="english">🇬🇧 English</option>
-        <option value="portuguese">🇧🇷 Português</option>
-        <option value="french">🇫🇷 Français</option>
-        <option value="italian">🇮🇹 Italiano</option>
+      <label for="voz">Voz</label>
+      <select id="voz">
+        <option value="ef_dora">Femenina</option>
+        <option value="em_alex">Masculina</option>
+        <option value="em_santa">Papá Noel</option>
       </select>
 
-      <label>Música</label>
-      <select id="musica">
-        <option value="aventura">Aventura 🌿</option>
-        <option value="alegre">Alegre 🎵</option>
-        <option value="suave">Suave 🌙</option>
-        <option value="graciosa">Graciosa 🤪</option>
-        <option value="ninguna">Sin música</option>
+      <label>Idioma de la voz</label>
+      <select id="idioma">
+        <option value="spanish">Español</option>
+        <option value="english">English</option>
+        <option value="portuguese">Português</option>
+        <option value="french">Français</option>
+        <option value="italian">Italiano</option>
       </select>
 
       <label>Estilo</label>
@@ -60,8 +59,9 @@
       <select id="musica">
         <option value="aventura">Aventura 🌿</option>
         <option value="alegre">Alegre 🎵</option>
-        <option value="tranquila">Tranquila 🌙</option>
-        <option value="sin">Sin música</option>
+        <option value="suave">Suave 🌙</option>
+        <option value="graciosa">Graciosa 🤪</option>
+        <option value="ninguna">Sin música</option>
       </select>
 
       <label>Duración</label>
@@ -83,6 +83,7 @@ const supabaseClient = supabase.createClient(
   'https://botpmsyfkgixitzbthqp.supabase.co',
   'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
 );
+const mensaje = document.getElementById('mensaje');
 
 (async () => {
   const { data } = await supabaseClient.auth.getSession();
@@ -92,6 +93,7 @@ const supabaseClient = supabase.createClient(
     document.getElementById('hola').textContent = 'Hola 💙 ' + data.session.user.email + ', contanos tu idea.';
   }
 })();
+
 let imagenData = '';
 document.getElementById('foto').addEventListener('change', (e) => {
   const archivo = e.target.files[0];
@@ -110,9 +112,11 @@ document.getElementById('foto').addEventListener('change', (e) => {
   };
   img.src = URL.createObjectURL(archivo);
 });
-document.querySelector('form').addEventListener('submit', async (e) => {
+
+document.getElementById('formulario').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { data } = await supabaseClient.auth.getSession();
+  if (!data.session) { window.location.href = 'login.html'; return; }
 
   const { error } = await supabaseClient
     .from('proyectos')
@@ -122,26 +126,23 @@ document.querySelector('form').addEventListener('submit', async (e) => {
       estilo: document.getElementById('estilo').value,
       duracion: parseInt(document.getElementById('duracion').value)
     });
-  if (error) {
-    alert('Error: ' + error.message);
-    return;
-  }
+  if (error) { mensaje.textContent = 'Error: ' + error.message; return; }
 
   mensaje.textContent = 'Generando tu video... puede tardar unos minutos.';
   const { data: respuesta, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
-     body: {
-    idea: document.getElementById('idea').value,
-    estilo: document.getElementById('estilo').value,
-    frase: document.getElementById('frase').value,
-    voz: document.getElementById('voz').value,
-    musica: document.getElementById('musica').value,
-    idioma: document.getElementById('idioma').value,
-    duracion: parseInt(document.getElementById('duracion').value)
-            idioma: document.getElementById('idioma').value,
+    body: {
+      idea: document.getElementById('idea').value,
+      estilo: document.getElementById('estilo').value,
+      frase: document.getElementById('frase').value,
+      voz: document.getElementById('voz').value,
+      musica: document.getElementById('musica').value,
+      idioma: document.getElementById('idioma').value,
       imagen: imagenData,
+      duracion: parseInt(document.getElementById('duracion').value)
     }
   });
   if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }
+  if (respuesta.error) { mensaje.textContent = 'Error al generar: ' + respuesta.error; return; }
 
   const url = respuesta.video;
   const video = document.getElementById('videoResultado');

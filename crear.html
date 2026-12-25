@@ -146,13 +146,14 @@ function generar(){
   window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);
   speechSynthesis.cancel();
   aviso.textContent='🎬 Reproduciendo tu video…';
-    if(pantallaFoto.src) pantallaFoto.style.display='block';
+      if(archivo.files[0] && !pantallaFoto.src) convertir();
+  pantallaFoto.style.display='block';
   pantalla.scrollIntoView({behavior:'smooth'});
   const voces = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es'));
   window.frases.forEach((f,i)=>{
     const u = new SpeechSynthesisUtterance(f);
     if(voces.length) u.voice = voces[i%2?voces.length-1:0];
-    u.pitch = i%2?0.4:2; u.rate = i%2?0.85:1.1;
+        u.pitch = i%2?1.8:0.5; u.rate = i%2?1.05:0.9;
     u.onstart = ()=> subtitulo.textContent=(i%2?p2.value:p1.value)+': '+f;
     if(i===window.frases.length-1)
       u.onend=()=>aviso.textContent='✅ ¡Listo! Tocá Generar para verlo otra vez';

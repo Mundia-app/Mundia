@@ -148,7 +148,12 @@ function generar(){
   window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);
   speechSynthesis.cancel();
   aviso.textContent='🎬 Reproduciendo tu video…';
-      if(archivo.files[0] && !pantallaFoto.src) convertir();
+    if(archivo.files[0] && !pantallaFoto.src) convertir();
+  else if(!archivo.files[0] && descripcion.value.trim()){
+    const estilosTexto = {animado:'colorful cartoon animation style','3d':'3D animation style',anime:'anime style',acuarela:'watercolor painting',comic:'comic book style',plastilina:'claymation plasticine style'};
+    const prompt = encodeURIComponent(descripcion.value + ', ' + idea.value + ', ' + estilosTexto[estilo] + ', for children, no text');
+    pantallaFoto.src = 'https://image.pollinations.ai/prompt/' + prompt + '?width=1024&height=768&seed=' + Math.floor(Math.random()*99999);
+  }
   pantallaFoto.style.display='block';
     pantallaFoto.classList.add('animando');
   pantalla.scrollIntoView({behavior:'smooth'});

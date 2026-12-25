@@ -3,206 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MundIA · Crear video</title>
+<title>Crear video · MundIA</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#050A14;color:#fff;margin:0;padding:20px}
-h1{color:#00CFFF;text-align:center}
-.caja{max-width:640px;margin:auto;background:#0b1626;padding:22px;border-radius:18px}
-label{display:block;margin:18px 0 8px;font-weight:700}
-input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #245;box-sizing:border-box;font-size:16px}
-button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#00CFFF;font-size:18px;font-weight:800;cursor:pointer}
-#foto,#dibujo{width:100%;margin-top:14px;border-radius:14px;display:none}
-.frase{background:#fff;color:#10233f;padding:14px;border-radius:14px;margin-top:12px}
-.frase b{color:#0077b6}
-.estilos{display:flex;flex-wrap:wrap;gap:8px}
-.estilos button{width:auto;margin:0;padding:11px 14px;font-size:15px;background:#fff;color:#10233f}
-.estilos button.activo{background:#00CFFF}
-#pantalla{background:#000;border-radius:14px;padding:16px;margin-top:16px;text-align:center;min-height:80px;overflow:hidden}
-#pantallaFoto{width:100%;border-radius:10px;display:none}
-#subtitulo{font-size:22px;margin-top:12px;position:relative}
-#pantallaFoto.animando{animation:mover 6s ease-in-out infinite alternate}
-@keyframes mover{from{transform:scale(1) translateY(0) rotate(-1deg)}to{transform:scale(1.18) translateY(-14px) rotate(1deg)}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;background:#f4f8ff;color:#10233f;padding:20px}
+  .card{background:#fff;max-width:640px;margin:30px auto;padding:30px;border-radius:22px;border:1px solid #dbe7fa}
+  h1{color:#0b2f6e;margin-bottom:8px}
+  p{color:#526b8c;margin-bottom:20px}
+  label{display:block;font-weight:700;color:#0b2f6e;margin:16px 0 6px}
+  textarea,select{width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px}
+  .btn{width:100%;margin-top:24px;padding:15px;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="caja">
-<h1>Crear mi video</h1>
+ <p style="text-align:center;margin-top:18px"><a href="proyectos.html">🎬 Ver mis proyectos</a></p>
+  <main class="card">
+    <h1>🎬 Tu primer video</h1>
+    <p id="hola">Contanos tu idea como se la contarías a un amigo.</p>
+    <form>
+      <label>¿Qué pasa en tu video?</label>
+      <textarea id="idea" rows="4" placeholder="Ej: Una gatita con moño rosa camina por la plaza y saluda a un perrito..." required></textarea>
 
-<label>1. Subí la foto</label>
-<input type="file" id="archivo" accept="image/*">
-<img id="foto">
-<button id="quitar" onclick="quitarFoto()" style="display:none;background:#fff">↩️ Quitar foto y elegir otra</button>
+      <label for="frase">¿Qué dice tu personaje? (opcional)</label>
+      <textarea id="frase" placeholder="Ej: ¡Hola! Soy Fisik y hoy vamos a volar"></textarea>
 
-<label>Estilo del dibujo</label>
-<div class="estilos" id="estilos">
-<button data-estilo="animado" class="activo">🎨 Dibujo animado</button>
-<button data-estilo="3d">🧸 3D</button>
-<button data-estilo="anime">🌸 Anime</button>
-<button data-estilo="acuarela">💧 Acuarela</button>
-<button data-estilo="comic">💥 Cómic</button>
-<button data-estilo="plastilina">👐 Plastilina</button>
-</div>
-<button onclick="convertir()" style="background:#FFD93D">Convertir / Dibujar ✨</button>
-<canvas id="dibujo"></canvas>
+      <label for="voz">Voz</label>
+      <select id="voz">
+        <option value="ef_dora">Femenina</option>
+        <option value="em_alex">Masculina</option>
+        <option value="em_santa">Papá Noel</option>
+      </select>
 
-<label>O describí los personajes</label>
-<textarea id="descripcion" rows="3" placeholder="Ej: Fisik es un águila celeste y Liber una tortuga exploradora"></textarea>
+      <label>Estilo</label>
+      <select id="estilo">
+        <option>Dibujos animados</option>
+        <option>Anime</option>
+        <option>3D tierno</option>
+        <option>Cuento ilustrado</option>
+      </select>
 
-<label>2. Personaje 1</label>
-<input id="p1" value="Fisik">
-<label>3. Personaje 2</label>
-<input id="p2" value="Liber">
+      <label>Música</label>
+      <select id="musica">
+        <option value="aventura">Aventura 🌿</option>
+        <option value="alegre">Alegre 🎵</option>
+        <option value="tranquila">Tranquila 🌙</option>
+        <option value="sin">Sin música</option>
+      </select>
 
-<label>4. ¿De qué hablan?</label>
-<textarea id="idea" rows="3" placeholder="Ej: descubren un mapa del tesoro"></textarea>
+      <label>Duración</label>
+      <select id="duracion">
+        <option value="5">5 segundos · 5 créditos</option>
+        <option value="10">10 segundos · 10 créditos</option>
+        <option value="15">15 segundos · 15 créditos</option>
+      </select>
 
-<label>5. Duración</label>
-<select id="duracion">
-<option value="4">Corto</option>
-<option value="8">Mediano</option>
-</select>
-
-<label>Idioma</label>
-<select id="idioma">
-<option value="es">🇪🇸 Español</option>
-<option value="en">🇬🇧 English</option>
-<option value="pt">🇧🇷 Português</option>
-<option value="fr">🇫🇷 Français</option>
-</select>
-
-<button onclick="armar()">Armar el diálogo ✨</button>
-<div id="dialogo"></div>
-
-<label>6. Voz de <span class="nom1">Fisik</span></label>
-<select id="genero1"><option value="mujer">👩 Mujer</option><option value="hombre">👨 Hombre</option></select>
-<select id="voz1" style="margin-top:8px"><option>Divertida</option><option>Valiente</option><option>Dulce</option><option>Graciosa</option><option>Tranquila</option><option>Sabia</option></select>
-
-<label>7. Voz de <span class="nom2">Liber</span></label>
-<select id="genero2"><option value="mujer">👩 Mujer</option><option value="hombre">👨 Hombre</option></select>
-<select id="voz2" style="margin-top:8px"><option>Tranquila</option><option>Sabia</option><option>Dulce</option><option>Graciosa</option><option>Divertida</option><option>Valiente</option></select>
-
-<label>8. Música</label>
-<select id="musica"><option>Aventura 🌿</option><option>Alegre 🎵</option><option>Tranquila 🌙</option><option>Sin música</option></select>
-
-<button onclick="generar()" style="background:#7CFC9A">🎬 Generar video</button>
-<p id="aviso" style="text-align:center"></p>
-<div id="pantalla"><img id="pantallaFoto"><div id="subtitulo"></div></div>
-</div>
-
+      <button class="btn" type="submit">✨ Generar mi video</button>
+    </form>
+   <video id="videoResultado" controls style="display:none;width:100%;margin-top:20px;border-radius:14px"></video>
+   <button id="btnDescargar" class="btn" style="display:none">⬇ Descargar video</button>
+   <p id="mensaje" style="text-align:center;margin-top:16px"></p>
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let estilo = 'animado';
-speechSynthesis.getVoices();
-p1.oninput = () => document.querySelector('.nom1').textContent = p1.value;
-p2.oninput = () => document.querySelector('.nom2').textContent = p2.value;
+const supabaseClient = supabase.createClient(
+  'https://botpmsyfkgixitzbthqp.supabase.co',
+  'sb_publishable_-PWwHdyNseXWaeQ2G4Pc0Q_dQNOJolX'
+);
 
-document.querySelectorAll('#estilos button').forEach(b => {
-  b.addEventListener('click', () => {
-    estilo = b.dataset.estilo;
-    document.querySelectorAll('#estilos button').forEach(x =>
-      x.classList.toggle('activo', x === b));
-    if(archivo.files[0]) convertir();
-    else if(descripcion.value.trim()) dibujarDescripcion();
-  });
-});
-archivo.onchange = () => {
-  foto.src = URL.createObjectURL(archivo.files[0]);
-  foto.style.display = 'block';
-  quitar.style.display = 'block';
-  foto.onload = convertir;
-};
-function quitarFoto(){
-  archivo.value=''; foto.removeAttribute('src'); foto.style.display='none';
-  quitar.style.display='none'; dialogo.innerHTML='';
-  dibujo.style.display='none'; pantallaFoto.style.display='none';
-  pantallaFoto.removeAttribute('src');
-}
-function dibujarDescripcion(){
-  const estilosTexto = {animado:'colorful cartoon animation style','3d':'3D animation style, Pixar-like',anime:'anime style',acuarela:'watercolor painting',comic:'comic book style',plastilina:'claymation plasticine style'};
-  const prompt = encodeURIComponent(descripcion.value + ', ' + idea.value + ', ' + estilosTexto[estilo] + ', for children, no text');
-  aviso.textContent = '🎨 Dibujando en estilo ' + estilo + '… puede tardar unos segundos';
-  pantallaFoto.onload = () => aviso.textContent = '✨ Dibujo listo en estilo ' + estilo;
-  pantallaFoto.src = 'https://image.pollinations.ai/prompt/' + prompt + '?width=1024&height=768&seed=' + Math.floor(Math.random()*99999);
-  pantallaFoto.style.display = 'block';
-  dibujo.style.display = 'none';
-}
-function convertir(){
-  if(!archivo.files[0]){
-    if(descripcion.value.trim()) return dibujarDescripcion();
-    return alert('Primero subí una foto o describí los personajes');
+(async () => {
+  const { data } = await supabaseClient.auth.getSession();
+  if (!data.session) {
+    window.location.href = 'login.html';
+  } else {
+    document.getElementById('hola').textContent = 'Hola 💙 ' + data.session.user.email + ', contanos tu idea.';
   }
-  const ajustes = {
-    animado:['saturate(2.4) contrast(1.5)',3],
-    '3d':['saturate(1.9) contrast(1.25) brightness(1.12)',5],
-    anime:['saturate(2.6) contrast(1.6) brightness(1.15)',3],
-    acuarela:['saturate(1.8) contrast(1.05) brightness(1.2) blur(2px)',4],
-    comic:['saturate(3) contrast(1.9)',2],
-    plastilina:['saturate(2.2) contrast(1.2) blur(2px)',4]
-  };
-  const [filtro,niveles] = ajustes[estilo];
-  dibujo.width = foto.naturalWidth; dibujo.height = foto.naturalHeight;
-  const ctx = dibujo.getContext('2d');
-  ctx.filter = filtro;
-  ctx.drawImage(foto,0,0);
-  const datos = ctx.getImageData(0,0,dibujo.width,dibujo.height);
-  const paso = 255/(niveles-1);
-  for(let i=0;i<datos.data.length;i+=4)
-    for(let j=0;j<3;j++)
-      datos.data[i+j] = Math.round(datos.data[i+j]/paso)*paso;
-  ctx.putImageData(datos,0,0);
-  foto.style.display = 'none';
-  dibujo.style.display = 'block';
-  pantallaFoto.src = dibujo.toDataURL();
-  aviso.textContent = '✨ Convertido a estilo ' + estilo;
-}
-const dialogos = {
-  es: i => ['¡Mirá esto! Creo que encontré algo sobre ' + i + '.','¿En serio? Contame, quiero saber todo.','Esperá, mirá bien. Ahí está la pista.','¡Ya la vi! Entonces tenemos que ir para allá.','Pero antes armemos un plan, no vayamos sin pensar.','Tenés razón. Vos llevás el mapa y yo miro el camino.','¡Dale! Y si nos perdemos, volvemos y probamos otra vez.','Me encanta. Las mejores aventuras empiezan así.'],
-  en: i => ['Look at this! I think I found something about ' + i + '.','Really? Tell me, I want to know everything.','Wait, look carefully. There is the clue.','I see it! Then we have to go that way.','But first let us make a plan.','You are right. You carry the map and I watch the road.','Let us go! And if we get lost, we try again.','I love it. The best adventures start like this.'],
-  pt: i => ['Olha isso! Acho que encontrei algo sobre ' + i + '.','Sério? Me conta, quero saber tudo.','Espera, olha bem. Ali está a pista.','Já vi! Então temos que ir para lá.','Mas antes vamos fazer um plano.','Você tem razão. Você leva o mapa e eu olho o caminho.','Vamos! E se a gente se perder, tenta de novo.','Adoro. As melhores aventuras começam assim.'],
-  fr: i => ['Regarde ça ! Je crois que j’ai trouvé quelque chose sur ' + i + '.','Vraiment ? Raconte-moi, je veux tout savoir.','Attends, regarde bien. Voilà l’indice.','Je le vois ! Alors il faut aller par là.','Mais d’abord, faisons un plan.','Tu as raison. Tu prends la carte et je regarde le chemin.','Allons-y ! Et si on se perd, on réessaie.','J’adore. Les meilleures aventures commencent comme ça.']
-};
-function armar(){
-  if(!archivo.files[0] && !descripcion.value.trim())
-    return alert('Subí una foto o describí los personajes');
-  if(!idea.value.trim()) return alert('Escribí de qué hablan');
-  window.frases = dialogos[idioma.value](idea.value).slice(0, duracion.value);
-  dialogo.innerHTML = window.frases.map((f,i) =>
-    '<div class="frase"><b>' + (i%2?p2.value:p1.value) + ':</b>' +
-    '<textarea class="textoFrase" rows="2">' + f + '</textarea></div>').join('');
-}
-function elegirVoz(genero){
-  const voces = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(idioma.value));
-  if(!voces.length) return null;
-  const mujer = /female|mujer|sabina|helena|laura|luc[ií]a|paulina|m[oó]nica|elvira|zira|samantha|karen|moira|fiona|amelie|audrey|maria|francisca/i;
-  const hombre = /male|hombre|pablo|diego|jorge|carlos|david|daniel|alex|fred|thomas|felipe|antonio/i;
-  const patron = genero === 'mujer' ? mujer : hombre;
-  return voces.find(v => patron.test(v.name)) || (genero === 'mujer' ? voces[0] : voces[voces.length-1]);
-}
-function generar(){
-  if(!window.frases) return alert('Primero tocá Armar el diálogo');
-  window.frases = [...document.querySelectorAll('.textoFrase')].map(t=>t.value);
-  speechSynthesis.cancel();
-  aviso.textContent='🎬 Reproduciendo tu video…';
-  if(archivo.files[0] && !pantallaFoto.src) convertir();
-  else if(!archivo.files[0] && descripcion.value.trim() && !pantallaFoto.src) dibujarDescripcion();
-  pantallaFoto.style.display='block';
-  pantallaFoto.classList.add('animando');
-  pantalla.scrollIntoView({behavior:'smooth'});
-  const caracteres = {Divertida:[1.4,1.05],Valiente:[0.9,0.95],Dulce:[1.5,0.9],Graciosa:[1.7,1.1],Tranquila:[1.1,0.85],Sabia:[0.8,0.85]};
-  window.frases.forEach((f,i)=>{
-    const u = new SpeechSynthesisUtterance(f);
-    u.lang = idioma.value;
-    const genero = i%2 ? genero2.value : genero1.value;
-    const voz = elegirVoz(genero);
-    if(voz) u.voice = voz;
-    let [tono, velocidad] = caracteres[i%2 ? voz2.value : voz1.value];
-    if(genero === 'hombre') tono *= 0.65;
-    u.pitch = Math.min(2, tono); u.rate = velocidad;
-    u.onstart = ()=> subtitulo.textContent=(i%2?p2.value:p1.value)+': '+f;
-    if(i===window.frases.length-1)
-      u.onend=()=>aviso.textContent='✅ ¡Listo! Tocá Generar para verlo otra vez';
-    speechSynthesis.speak(u);
+})();
+
+document.querySelector('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { data } = await supabaseClient.auth.getSession();
+
+  const { error } = await supabaseClient
+    .from('proyectos')
+    .insert({
+      user_id: data.session.user.id,
+      idea: document.getElementById('idea').value,
+      estilo: document.getElementById('estilo').value,
+      duracion: parseInt(document.getElementById('duracion').value)
+    });
+  if (error) {
+    alert('Error: ' + error.message);
+    return;
+  }
+
+  mensaje.textContent = 'Generando tu video... puede tardar unos minutos.';
+  const { data: respuesta, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
+    body: {
+      idea: document.getElementById('idea').value,
+      estilo: document.getElementById('estilo').value,
+      frase: document.getElementById('frase').value,
+      voz: document.getElementById('voz').value,
+      musica: document.getElementById('musica').value,
+      duracion: parseInt(document.getElementById('duracion').value)
+    }
   });
-}
+  if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }
+
+  const url = respuesta.video;
+  const video = document.getElementById('videoResultado');
+  video.src = url;
+  video.style.display = 'block';
+  const btn = document.getElementById('btnDescargar');
+  btn.style.display = 'block';
+  btn.onclick = async () => {
+    const blob = await (await fetch(url)).blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mundia-video.mp4';
+    a.click();
+  };
+  mensaje.textContent = '¡Video listo!';
+});
 </script>
 </body>
 </html>

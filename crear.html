@@ -77,12 +77,14 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;backg
 
 <script>
 let estilo = 'animado';
-estilos.onclick = e => {
-  if(e.target.tagName !== 'BUTTON') return;
-  estilo = e.target.dataset.estilo;
-  [...estilos.children].forEach(b => b.classList.toggle('activo', b === e.target));
-  if(foto.src) convertir();
-};
+document.querySelectorAll('#estilos button').forEach(b => {
+  b.addEventListener('click', () => {
+    estilo = b.dataset.estilo;
+    document.querySelectorAll('#estilos button').forEach(x =>
+      x.classList.toggle('activo', x === b));
+    if(archivo.files[0]) convertir();
+  });
+});
 archivo.onchange = () => {
   foto.src = URL.createObjectURL(archivo.files[0]);
   foto.style.display = 'block';
@@ -119,22 +121,6 @@ function convertir(){
   dibujo.style.display = 'block';
   pantallaFoto.src = dibujo.toDataURL();
   aviso.textContent = '✨ Convertido a estilo ' + estilo;
-}
-  };
-  const [filtro,niveles] = ajustes[estilo];
-  dibujo.width = foto.naturalWidth; dibujo.height = foto.naturalHeight;
-  const ctx = dibujo.getContext('2d');
-  ctx.filter = filtro;
-  ctx.drawImage(foto,0,0);
-  const datos = ctx.getImageData(0,0,dibujo.width,dibujo.height);
-  const paso = 255/(niveles-1);
-  for(let i=0;i<datos.data.length;i+=4)
-    for(let j=0;j<3;j++)
-      datos.data[i+j] = Math.round(datos.data[i+j]/paso)*paso;
-  ctx.putImageData(datos,0,0);
-  dibujo.style.display='block';
-  pantallaFoto.src = dibujo.toDataURL();
-  pantallaFoto.style.display='block';
 }
 function armar(){
   if(!archivo.files[0] && !descripcion.value.trim())

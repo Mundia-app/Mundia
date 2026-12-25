@@ -109,13 +109,14 @@ document.querySelector('form').addEventListener('submit', async (e) => {
 
   mensaje.textContent = 'Generando tu video... puede tardar unos minutos.';
   const { data: respuesta, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
-    body: {
-      idea: document.getElementById('idea').value,
-      estilo: document.getElementById('estilo').value,
-      frase: document.getElementById('frase').value,
-      voz: document.getElementById('voz').value,
-      musica: document.getElementById('musica').value,
-      duracion: parseInt(document.getElementById('duracion').value)
+     body: {
+    idea: document.getElementById('idea').value,
+    estilo: document.getElementById('estilo').value,
+    frase: document.getElementById('frase').value,
+    voz: document.getElementById('voz').value,
+    musica: document.getElementById('musica').value,
+    idioma: document.getElementById('idioma').value,
+    duracion: parseInt(document.getElementById('duracion').value)
     }
   });
   if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }

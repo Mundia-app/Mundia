@@ -126,15 +126,43 @@ document.getElementById('foto').addEventListener('change', (e) => {
 function agregarDialogo(personaje = 0, texto = '') {
   const fila = document.createElement('div');
   fila.className = 'dialogo';
-  fila.style.cssText = 'display:flex;gap:8px;margin-top:10px;align-items:flex-start';
+  fila.style.cssText = 'display:flex;gap:8px;margin-top:10px;align-items:flex-start;flex-wrap:wrap';
   fila.innerHTML = `
     <select style="width:130px;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px;background:#fff">
       <option value="0" ${personaje === 0 ? 'selected' : ''}>Personaje 1</option>
       <option value="1" ${personaje === 1 ? 'selected' : ''}>Personaje 2</option>
     </select>
     <textarea placeholder="¿Qué dice?" style="flex:1;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">${texto}</textarea>
-    <button type="button" style="padding:13px;border:0;border-radius:12px;background:#ffe8e8;cursor:pointer">🗑</button>`;
-  fila.querySelector('button').onclick = () => fila.remove();
+    <button type="button" class="grabar" style="padding:13px;border:0;border-radius:12px;background:#e8f1ff;cursor:pointer">🎤</button>
+    <button type="button" class="borrar" style="padding:13px;border:0;border-radius:12px;background:#ffe8e8;cursor:pointer">🗑</button>
+    <audio controls style="width:100%;display:none"></audio>`;
+  fila.querySelector('.borrar').onclick = () => fila.remove();
+  const btnGrabar = fila.querySelector('.grabar');
+  const audio = fila.querySelector('audio');
+  let grabadora = null;
+  btnGrabar.onclick = async () => {
+    if (grabadora && grabadora.state === 'recording') {
+      grabadora.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const partes = [];
+      grabadora = new MediaRecorder(stream);
+      grabadora.ondataavailable = e => partes.push(e.data);
+      grabadora.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        fila._audioBlob = new Blob(partes, { type: grabadora.mimeType });
+        audio.src = URL.createObjectURL(fila._audioBlob);
+        audio.style.display = 'block';
+        btnGrabar.textContent = '🎤';
+      };
+      grabadora.start();
+      btnGrabar.textContent = '⏹';
+    } catch (e) {
+      alert('No se pudo usar el micrófono. Revisá el permiso del navegador.');
+    }
+  };
   document.getElementById('dialogos').appendChild(fila);
 }
 agregarDialogo(0);

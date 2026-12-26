@@ -46,13 +46,6 @@
         <option value="em_santa">Papá Noel</option>
       </select>
 
-      <label for="voz">Voz</label>
-      <select id="voz">
-        <option value="ef_dora">Femenina</option>
-        <option value="em_alex">Masculina</option>
-        <option value="em_santa">Papá Noel</option>
-      </select>
-
       <label>Idioma de la voz</label>
       <select id="idioma">
         <option value="spanish">Español</option>
@@ -147,15 +140,11 @@ document.getElementById('formulario').addEventListener('submit', async (e) => {
   const { data: respuesta, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
     body: {
       idea: document.getElementById('idea').value,
-      estilo: document.getElementById('estilo').value,
-          body: {
-      idea: document.getElementById('idea').value,
-      estilo: document.getElementById('estilo').value,
+      estilo: document.getElementById('estilo').value,    
       dialogos: [
         { texto: document.getElementById('frase1').value.trim(), voz: document.getElementById('voz1').value },
         { texto: document.getElementById('frase2').value.trim(), voz: document.getElementById('voz2').value }
       ].filter(d => d.texto),
-      musica: document.getElementById('musica').value,
       musica: document.getElementById('musica').value,
       idioma: document.getElementById('idioma').value,
       imagen: imagenData,

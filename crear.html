@@ -188,29 +188,29 @@ document.getElementById('formulario').addEventListener('submit', async (e) => {
   if (error) { mensaje.textContent = 'Error: ' + error.message; return; }
 
   mensaje.textContent = 'Generando tu video... puede tardar unos minutos.';
- const blobABase64 = blob => new Promise(res => {
+  const blobABase64 = blob => new Promise(res => {
   const lector = new FileReader();
   lector.onload = () => res(lector.result.split(',')[1]);
   lector.readAsDataURL(blob);
 });
-dialogos: dialogosData,
+ const dialogosData = await Promise.all(
+  [...document.querySelectorAll('.dialogo')].map(async fila => {
+    const personaje = parseInt(fila.querySelector('select').value);
+    return {
+      texto: fila.querySelector('textarea').value.trim(),
+      personaje,
+      voz: document.getElementById(personaje === 1 ? 'voz2' : 'voz1').value,
+      audio: fila._audioBlob ? await blobABase64(fila._audioBlob) : null,
       audioTipo: fila._audioBlob ? fila._audioBlob.type : null
     };
   })
-).then(ds => ds.filter(d => d.texto));
+).then(ds => ds.filter(d => d.texto || d.audio));
   const { data: respuesta, error: errFn } = await supabaseClient.functions.invoke('generar-video', {
     body: {
       idea: document.getElementById('idea').value,
       estilo: document.getElementById('estilo').value,    
      
-           dialogos: [...document.querySelectorAll('.dialogo')].map(fila => {
-        const personaje = parseInt(fila.querySelector('select').value);
-        return {
-          texto: fila.querySelector('textarea').value.trim(),
-          personaje,
-          voz: document.getElementById(personaje === 1 ? 'voz2' : 'voz1').value
-        };
-      }).filter(d => d.texto),    
+              dialogos: dialogosData,
      personajes: [
         document.getElementById('personaje1').value,
         document.getElementById('personaje2').value

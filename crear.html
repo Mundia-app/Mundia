@@ -47,7 +47,11 @@
         <option value="em_alex" selected>Masculina</option>
         <option value="em_santa">Papá Noel</option>
       </select>
+      <label>¿Qué dice Fisik después? (opcional)</label>
+      <textarea id="frase3" placeholder="Ej: ¡Mirá lo que encontré!"></textarea>
 
+      <label>¿Qué dice Liber después? (opcional)</label>
+      <textarea id="frase4" placeholder="Ej: ¡Qué lindo!"></textarea>
       <label>Idioma de la voz</label>
       <select id="idioma">
         <option value="spanish">Español</option>
@@ -144,8 +148,12 @@ document.getElementById('formulario').addEventListener('submit', async (e) => {
       idea: document.getElementById('idea').value,
       estilo: document.getElementById('estilo').value,    
       dialogos: [
-        { texto: document.getElementById('frase1').value.trim(), voz: document.getElementById('voz1').value },
-        { texto: document.getElementById('frase2').value.trim(), voz: document.getElementById('voz2').value }
+      dialogos: [
+        { texto: document.getElementById('frase1').value.trim(), voz: document.getElementById('voz1').value, personaje: 0 },
+        { texto: document.getElementById('frase2').value.trim(), voz: document.getElementById('voz2').value, personaje: 1 },
+        { texto: document.getElementById('frase3').value.trim(), voz: document.getElementById('voz1').value, personaje: 0 },
+        { texto: document.getElementById('frase4').value.trim(), voz: document.getElementById('voz2').value, personaje: 1 }
+      ].filter(d => d.texto),
       ].filter(d => d.texto),    
      personajes: [
         document.getElementById('personaje1').value,

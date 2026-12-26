@@ -27,7 +27,8 @@
       <label>Foto de tus personajes (opcional)</label>
       <input type="file" id="foto" accept="image/*">
       <img id="vistaFoto" style="display:none;width:100%;margin-top:12px;border-radius:14px">
-
+            <label>Personaje 1</label>
+      <input type="text" id="personaje1" value="Fisik, un águila celeste" style="width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">
           <label>¿Qué dice Fisik? (opcional)</label>
       <textarea id="frase1" placeholder="Ej: ¡Hola Liber, vamos a jugar!"></textarea>
       <label>Voz de Fisik</label>
@@ -36,7 +37,8 @@
         <option value="em_alex">Masculina</option>
         <option value="em_santa">Papá Noel</option>
       </select>
-
+             <label>Personaje 2</label>
+      <input type="text" id="personaje2" value="Liber, una tortuga verde con gorra naranja" style="width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">
       <label>¿Qué dice Liber? (opcional)</label>
       <textarea id="frase2" placeholder="Ej: ¡Vamos Fisik!"></textarea>
       <label>Voz de Liber</label>
@@ -144,7 +146,11 @@ document.getElementById('formulario').addEventListener('submit', async (e) => {
       dialogos: [
         { texto: document.getElementById('frase1').value.trim(), voz: document.getElementById('voz1').value },
         { texto: document.getElementById('frase2').value.trim(), voz: document.getElementById('voz2').value }
-      ].filter(d => d.texto),
+      ].filter(d => d.texto),    
+     personajes: [
+        document.getElementById('personaje1').value,
+        document.getElementById('personaje2').value
+      ],
       musica: document.getElementById('musica').value,
       idioma: document.getElementById('idioma').value,
       imagen: imagenData,

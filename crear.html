@@ -28,8 +28,23 @@
       <input type="file" id="foto" accept="image/*">
       <img id="vistaFoto" style="display:none;width:100%;margin-top:12px;border-radius:14px">
 
-      <label for="frase">¿Qué dice tu personaje? (opcional)</label>
-      <textarea id="frase" placeholder="Ej: ¡Hola! Soy Fisik y hoy vamos a volar"></textarea>
+          <label>¿Qué dice Fisik? (opcional)</label>
+      <textarea id="frase1" placeholder="Ej: ¡Hola Liber, vamos a jugar!"></textarea>
+      <label>Voz de Fisik</label>
+      <select id="voz1">
+        <option value="ef_dora">Femenina</option>
+        <option value="em_alex">Masculina</option>
+        <option value="em_santa">Papá Noel</option>
+      </select>
+
+      <label>¿Qué dice Liber? (opcional)</label>
+      <textarea id="frase2" placeholder="Ej: ¡Vamos Fisik!"></textarea>
+      <label>Voz de Liber</label>
+      <select id="voz2">
+        <option value="ef_dora">Femenina</option>
+        <option value="em_alex" selected>Masculina</option>
+        <option value="em_santa">Papá Noel</option>
+      </select>
 
       <label for="voz">Voz</label>
       <select id="voz">
@@ -133,8 +148,14 @@ document.getElementById('formulario').addEventListener('submit', async (e) => {
     body: {
       idea: document.getElementById('idea').value,
       estilo: document.getElementById('estilo').value,
-      frase: document.getElementById('frase').value,
-      voz: document.getElementById('voz').value,
+          body: {
+      idea: document.getElementById('idea').value,
+      estilo: document.getElementById('estilo').value,
+      dialogos: [
+        { texto: document.getElementById('frase1').value.trim(), voz: document.getElementById('voz1').value },
+        { texto: document.getElementById('frase2').value.trim(), voz: document.getElementById('voz2').value }
+      ].filter(d => d.texto),
+      musica: document.getElementById('musica').value,
       musica: document.getElementById('musica').value,
       idioma: document.getElementById('idioma').value,
       imagen: imagenData,

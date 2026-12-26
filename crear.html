@@ -29,7 +29,6 @@
       <img id="vistaFoto" style="display:none;width:100%;margin-top:12px;border-radius:14px">
             <label>Personaje 1</label>
       <input type="text" id="personaje1" value="Fisik, un águila celeste" style="width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">
-          <label>¿Qué dice Fisik? (opcional)</label>
       <textarea id="frase1" placeholder="Ej: ¡Hola Liber, vamos a jugar!"></textarea>
       <label>Voz de Fisik</label>
       <select id="voz1">
@@ -39,19 +38,15 @@
       </select>
              <label>Personaje 2</label>
       <input type="text" id="personaje2" value="Liber, una tortuga verde con gorra naranja" style="width:100%;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">
-      <label>¿Qué dice Liber? (opcional)</label>
-      <textarea id="frase2" placeholder="Ej: ¡Vamos Fisik!"></textarea>
       <label>Voz de Liber</label>
       <select id="voz2">
         <option value="ef_dora">Femenina</option>
         <option value="em_alex" selected>Masculina</option>
         <option value="em_santa">Papá Noel</option>
       </select>
-      <label>¿Qué dice Fisik después? (opcional)</label>
-      <textarea id="frase3" placeholder="Ej: ¡Mirá lo que encontré!"></textarea>
-
-      <label>¿Qué dice Liber después? (opcional)</label>
-      <textarea id="frase4" placeholder="Ej: ¡Qué lindo!"></textarea>
+          <label>Diálogo (opcional)</label>
+      <div id="dialogos"></div>
+      <button type="button" id="btnAgregar" class="btn" style="background:#e8f1ff;color:#0b5ed7;margin-top:10px">➕ Agregar línea de diálogo</button>
       <label>Idioma de la voz</label>
       <select id="idioma">
         <option value="spanish">Español</option>
@@ -126,7 +121,27 @@ document.getElementById('foto').addEventListener('change', (e) => {
   };
   img.src = URL.createObjectURL(archivo);
 });
-
+function agregarDialogo(personaje = 0, texto = '') {
+  const fila = document.createElement('div');
+  fila.className = 'dialogo';
+  fila.style.cssText = 'display:flex;gap:8px;margin-top:10px;align-items:flex-start';
+  fila.innerHTML = `
+    <select style="width:130px;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px;background:#fff">
+      <option value="0" ${personaje === 0 ? 'selected' : ''}>Personaje 1</option>
+      <option value="1" ${personaje === 1 ? 'selected' : ''}>Personaje 2</option>
+    </select>
+    <textarea placeholder="¿Qué dice?" style="flex:1;padding:13px;border:2px solid #dbe7fa;border-radius:12px;font-size:16px">${texto}</textarea>
+    <button type="button" style="padding:13px;border:0;border-radius:12px;background:#ffe8e8;cursor:pointer">🗑</button>`;
+  fila.querySelector('button').onclick = () => fila.remove();
+  document.getElementById('dialogos').appendChild(fila);
+}
+agregarDialogo(0);
+agregarDialogo(1);
+document.getElementById('btnAgregar').onclick = () => {
+  const filas = document.querySelectorAll('.dialogo');
+  const ultimo = filas.length ? parseInt(filas[filas.length - 1].querySelector('select').value) : 1;
+  agregarDialogo(ultimo === 0 ? 1 : 0);
+};
 document.getElementById('formulario').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { data } = await supabaseClient.auth.getSession();
@@ -147,20 +162,15 @@ document.getElementById('formulario').addEventListener('submit', async (e) => {
     body: {
       idea: document.getElementById('idea').value,
       estilo: document.getElementById('estilo').value,    
-      dialogos: [
-        { texto: document.getElementById('frase1').value.trim(), voz: document.getElementById('voz1').value, personaje: 0 },
-        { texto: document.getElementById('frase2').value.trim(), voz: document.getElementById('voz2').value, personaje: 1 },
-        { texto: document.getElementById('frase3').value.trim(), voz: document.getElementById('voz1').value, personaje: 0 },
-        { texto: document.getElementById('frase4').value.trim(), voz: document.getElementById('voz2').value, personaje: 1 }
-      ].filter(d => d.texto),  
-      personajes: [
-        document.getElementById('personaje1').value,
-        document.getElementById('personaje2').value
-      ],
-      musica: document.getElementById('musica').value,
-      idioma: document.getElementById('idioma').value,
-      imagen: imagenData,
-      duracion: parseInt(document.getElementById('duracion').value)
+     
+           dialogos: [...document.querySelectorAll('.dialogo')].map(fila => {
+        const personaje = parseInt(fila.querySelector('select').value);
+        return {
+          texto: fila.querySelector('textarea').value.trim(),
+          personaje,
+          voz: document.getElementById(personaje === 1 ? 'voz2' : 'voz1').value
+        };
+      }).filter(d => d.texto),
     }
   });
   if (errFn) { mensaje.textContent = 'Error al generar: ' + errFn.message; return; }
